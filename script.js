@@ -15,12 +15,44 @@ function getComputerChoice() {
 }
 
 function getHumanChoice() {
-    return prompt("Enter your choice: ");
+    return prompt("Enter your choice: ").toLocaleLowerCase;
+    
 }
 
 let humanScore = 0,
  computerScore = 0;
 
- function playRound(humanchoice, computerChoice) {
+ function playRound(humanChoice, computerChoice) {
+    if(humanChoice === "rock" && computerChoice === "paper") {
+        
 
+        console.log(`You lose! ${computerChoice} beats ${humanChoice}`);
+        computerScore++;
+    }
+    else if(humanChoice == "rock" && computerChoice == "scissors") {
+        console.log(`You win! ${humanChoice} beats ${computerChoice}`);
+        humanScore++;
+
+    }
+    else if(humanChoice == "paper" && computerChoice == "rock") {
+        console.log(`You win! ${humanChoice} beats ${computerChoice}`);
+        humanScore++;
+
+    }
+    else if(humanChoice == "paper" && computerChoice == "scissors") {
+        console.log(`You lose! ${computerChoice} beats ${humanChoice}`);
+        computerScore++;
+    }
+
+    else if(humanChoice == "scissors" && computerChoice == "rock") {
+        console.log(`You lose! ${computerChoice} beats ${humanChoice}`);
+        computerScore++;
+    }
+    else if(humanChoice == "scissors" && computerChoice == "paper") {
+        console.log(`You win! ${humanChoice} beats ${computerChoice}`);
+        humanScore++;
+    }
+    else {
+        console.log(`It's a Tie!!!`);
+    }
  }
